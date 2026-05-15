@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Student verification system</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <div class="left-column">
+        <section class="panel" aria-labelledby="verify-title">
+          <div class="panel-head" id="verify-title">Student verification system</div>
+          <div class="panel-body">
+            <label class="field-label" for="officer">Officer name</label>
+            <input id="officer" type="text" autocomplete="name" placeholder="Enter officer name" />
+
+            <label class="field-label" for="serial">Student serial / ID</label>
+            <div class="row-actions">
+              <input id="serial" type="text" inputmode="text" placeholder="Enter serial number" style="flex: 1; min-width: 160px" />
+              <button type="button" class="btn btn-maroon" id="btn-search">Search</button>
+            </div>
+            <div id="search-error" class="msg-error" hidden></div>
+          </div>
+        </section>
+
+        <section class="panel" id="details-panel" aria-live="polite">
+          <div class="panel-head">Student details</div>
+          <div class="panel-body">
+            <div id="details-placeholder" class="field-label" style="margin-top: 0">
+              Search a student to load details from the active dataset.
+            </div>
+            <div id="details-issued" class="msg-issued" hidden></div>
+            <div id="details-grid-wrap" hidden>
+              <div class="details-grid" id="details-grid"></div>
+              <div class="footer-actions">
+                <button type="button" class="btn btn-maroon" id="btn-submit" disabled>Submit verification</button>
+                <button type="button" class="btn btn-ghost" id="btn-corrections" disabled>Corrections</button>
+                <button type="button" class="btn btn-maroon" id="btn-save-corrections" hidden disabled>Save changes</button>
+              </div>
+            </div>
+            <div id="success-msg" class="msg-success" hidden></div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="side-panel panel" aria-labelledby="dataset-title">
+        <div class="panel-head" id="dataset-title">Dataset &amp; history</div>
+        <div class="panel-body">
+          <div class="dataset-line">
+            <button type="button" class="btn btn-ghost" id="btn-pick-file">Change dataset</button>
+            <input type="file" id="file-input" class="sr-only" accept=".csv,.tsv,.xlsx,.xlsm,.json,.parquet,.feather" />
+          </div>
+          <div>
+            <span class="field-label" style="margin-top: 0">Current dataset</span>
+            <div class="dataset-name" id="dataset-label">Loading…</div>
+            <div style="font-size: 0.85rem; color: #444; margin-top: 0.25rem" id="dataset-meta"></div>
+          </div>
+          <button type="button" class="btn btn-maroon" id="btn-upload" disabled>Update and read dataset</button>
+          <button type="button" class="btn btn-ghost" id="btn-reload-default">Reload default path</button>
+
+          <div class="history">
+            <button type="button" class="btn btn-maroon" id="btn-history">History</button>
+            <div id="history-panel" hidden>
+              <div class="history-list" id="history-list"></div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
